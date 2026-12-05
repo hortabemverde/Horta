@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: banca de feira simpática, direta, de vizinho para vizinho
+   IDEA: a banca da horta, com toldo listrado e caixote de madeira
+   PICTURE: caixote ilustrado cheio de folhas, tomates e temperos sob o toldo
+   COLOUR and TYPE: verde-folha dominante, branco, vermelho-tomate de destaque; Lilita One (letreiro de feira) + Nunito
+   LAYOUT: toldo + vitrine no topo, produtos em grade com quantidade, pedido em coluna calma que vira mensagem de WhatsApp */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1d14);--ink:light-dark(#163020,#eaf4ea);--soft:light-dark(#4d6655,#a9c2ae);
+--leaf:#1e6b3a;--leaf2:light-dark(#e9f4e6,#173322);--card:light-dark(#ffffff,#152a1d);--line:light-dark(#d8e8d6,#2a4733);
+--tomato:#e0412a;--wood:#b87a45;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+.awning{display:block;width:100%;height:46px}
+.hero{background:var(--leaf);color:#fff;padding-top:clamp(18px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{font-size:17px;max-width:30em;margin:14px 0 22px;color:#dff0dc}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+.btn:focus-visible,.chip:focus-visible,.qty button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.b-white{background:#fff;color:var(--leaf)}
+.b-wa{background:var(--wa);color:#fff}
+.b-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+.crate{width:100%;height:auto;display:block}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-weight:600;color:#dff0dc;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd23f;margin-right:8px;vertical-align:middle}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px}
+.head h2{font-size:clamp(32px,4vw,44px);color:var(--leaf)}
+:root[data-theme=dark] .head h2{color:#8fd19e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .head h2{color:#8fd19e}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.note{font-size:13px;color:var(--soft);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item.in{border-color:var(--leaf)}
+.pic{background:var(--leaf2);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic svg{width:58%;height:auto}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:var(--tomato);color:#fff;font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:21px}
+.desc{font-size:14px;color:var(--soft);margin:0;flex:1}
+.row{display:grid;gap:8px;margin-top:6px}
+.price{font-weight:800;font-size:19px;white-space:nowrap}.price small{font-weight:600;font-size:13px;color:var(--soft)}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--leaf2);border-radius:999px;padding:3px}
+.qty button{width:44px;height:44px;border-radius:50%;border:0;background:var(--leaf);color:#fff;font:800 22px Nunito,sans-serif;cursor:pointer}
+.qty button.minus{background:var(--card);color:var(--ink)}
+.qty output{min-width:26px;text-align:center;font-weight:800;font-size:17px}
+.out .qty{opacity:.4;pointer-events:none}
+.steps{background:var(--leaf2)}
+.steps ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{background:var(--card);border-radius:18px;padding:18px}
+.steps b{font-family:"Lilita One",sans-serif;font-weight:400;font-size:22px;display:block;margin-bottom:4px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:start}
+.bag{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.bag ul{list-style:none;margin:0;padding:0}
+.bag li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.bag li span:last-child{white-space:nowrap;font-weight:700}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin-top:12px}
+.empty{color:var(--soft);margin:0}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.radio{display:flex;flex-wrap:wrap;gap:8px}
+.radio label{flex-direction:row;display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:0 14px;min-height:48px;cursor:pointer;font-weight:600}
+.radio input{width:20px;min-height:0;height:20px;accent-color:var(--leaf)}
+.send{width:100%;min-height:56px;font-size:18px}
+.send[aria-disabled=true]{opacity:.5;pointer-events:none}
+.small{font-size:13px;color:var(--soft);margin:0}
+.bar{position:sticky;bottom:0;z-index:5;background:var(--leaf);color:#fff;display:none;justify-content:space-between;align-items:center;gap:10px;padding:10px max(5vw,16px)}
+.bar.show{display:flex}
+.bar strong{font-size:18px;white-space:nowrap}
+.wafloat{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 14px;border-radius:999px;background:var(--wa);color:#fff;font:800 15px Nunito,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:bottom .2s}
+.wafloat svg{width:24px;height:24px;flex:none}
+.wafloat:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+body.has-bar .wafloat{bottom:84px;padding:0;width:52px;justify-content:center}
+body.has-bar .wafloat span{display:none}
+.erro{margin:16px auto;max-width:720px;background:#fff4f2;color:#8a1f10;border:2px solid #e0412a;border-radius:14px;padding:16px 18px;font-size:16px}
+.erro code{background:#fde3dc;padding:1px 6px;border-radius:6px}
+footer{background:#10301c;color:#cfe5cf;padding-bottom:96px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer h3{font-size:26px;color:#fff}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.body h3{font-size:18px}.desc{font-size:13px}.price{font-size:17px}}
+@media(max-width:760px){.hero .wrap,.order{grid-template-columns:minmax(0,1fr)}.steps ol{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.item{transition:border-color .2s}.pop{animation:pop .3s}@keyframes pop{50%{transform:scale(1.25)}}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="topo">
+  <div class="wrap band" style="padding-top:0">
+    <div>
+      <h1 id="nome">Horta</h1>
+      <p id="frase"></p>
+      <div class="btns">
+        <a class="btn b-white" href="#produtos">Ver produtos</a>
+        <a class="btn b-wa" id="waTop" href="https://wa.me/">Falar no WhatsApp</a>
+      </div>
+      <div class="facts" id="avisos"></div>
+    </div>
+    <svg class="crate" id="crate" viewBox="0 0 520 330" role="img" aria-label="Caixote de madeira cheio de verduras, tomates e temperos"></svg>
+  </div>
+  <svg class="awning" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" id="awning"></svg>
+</header>
+
+<div id="erro"></div>
+
+<main>
+  <section class="band" id="produtos">
+    <div class="wrap">
+      <div class="head">
+        <h2>O que tem na horta hoje</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band steps">
+    <div class="wrap">
+      <ol>
+        <li><b>1. Escolha</b>Toque no + dos produtos que quiser. O total aparece na hora.</li>
+        <li><b>2. Preencha</b>Diga seu nome, se é entrega ou retirada e como vai pagar.</li>
+        <li><b>3. Envie</b>O pedido vai pronto para o nosso WhatsApp. A gente confirma por lá.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="pedido">
+    <div class="wrap order">
+      <div>
+        <div class="head"><h2>Seu pedido</h2></div>
+        <div class="bag">
+          <ul id="bag"></ul>
+          <p class="empty" id="empty">Nenhum produto ainda. Escolha acima.</p>
+          <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+          <p class="small" id="taxa"></p>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <label>Seu nome<input id="fNome" autocomplete="name" placeholder="Ex.: Maria"></label>
+        <div>
+          <div style="font-weight:700;font-size:15px;margin-bottom:6px">Como quer receber?</div>
+          <div class="radio">
+            <label><input type="radio" name="modo" value="Entrega" checked> Entrega</label>
+            <label><input type="radio" name="modo" value="Retirada na horta"> Retiro na horta</label>
+          </div>
+        </div>
+        <label id="lEnd">Endereço e bairro<input id="fEnd" autocomplete="street-address" placeholder="Rua, número, bairro"></label>
+        <label>Pagamento<select id="fPag"></select></label>
+        <label>Observação (opcional)<textarea id="fObs" placeholder="Ex.: alface bem fechadinha, troco para R$ 50"></textarea></label>
+        <a class="btn b-wa send" id="send" href="https://wa.me/" aria-disabled="true">Enviar pedido pelo WhatsApp</a>
+        <p class="small" id="sendHint">Escolha pelo menos um produto para enviar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><span><strong id="barTotal">R$ 0,00</strong> · <span id="barCount">0 itens</span></span><a class="btn b-white" href="#pedido">Fazer pedido</a></div>
+
+<a class="wafloat" id="waFloat" href="https://wa.me/" aria-label="Falar direto no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.5-.2z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h3 id="nomeRodape">Horta</h3><p style="margin:6px 0 0">Porto Velho, Rondônia</p></div>
+    <div><p style="margin:0" id="waTxt">Pedidos pelo WhatsApp</p><p style="margin:0" id="horario"></p></div>
+  </div>
+</footer>
+
+<!-- 1) Captura erros do config.js para avisar com a linha certa -->
+<script>
+window.__erroConfig = null;
+window.addEventListener('error', function (e) {
+  if (e.filename && e.filename.indexOf('config.js') !== -1) {
+    window.__erroConfig = { msg: e.message, linha: e.lineno };
+  }
+});
+</script>
+
+<!-- 2) Seus dados (edite o arquivo config.js) -->
+<script src="config.js"></script>
+
+<!-- 3) O funcionamento do site (não precisa mexer daqui para baixo) -->
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+const icon = (t,[a,b]) => {
+  const sh = '<ellipse cx="50" cy="90" rx="30" ry="5" fill="rgba(0,0,0,.13)"/>';
+  if(t==='folha') return sh+`<path d="M50 87C20 87 10 62 20 46c6-10 19-8 23 2-4-18 7-30 17-22 8 6 6 18 2 24 10-10 27-4 23 13-4 17-18 24-35 24z" fill="${a}"/><path d="M50 86c-2-14-4-26-7-37M50 86c6-14 10-26 12-36M50 86c12-8 22-16 30-25M50 86C38 80 28 72 22 60" stroke="${b}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 54c2-7 8-9 12-5" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if(t==='maco') return sh+`<g stroke="${b}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M50 88 38 30M50 88V22M50 88l12-58M50 88 28 44M50 88l22-44"/></g><g fill="${a}"><ellipse cx="37" cy="26" rx="9" ry="12" transform="rotate(-15 37 26)"/><ellipse cx="50" cy="18" rx="9" ry="12"/><ellipse cx="63" cy="26" rx="9" ry="12" transform="rotate(15 63 26)"/><ellipse cx="26" cy="41" rx="8" ry="11" transform="rotate(-40 26 41)"/><ellipse cx="74" cy="41" rx="8" ry="11" transform="rotate(40 74 41)"/></g><rect x="41" y="66" width="18" height="8" rx="3" fill="#e0412a"/>`;
+  if(t==='cacho') return sh+[[34,62,17],[64,60,18],[49,40,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${a}"/><path d="M${x-r*.7} ${y+r*.2}a${r} ${r} 0 0 0 ${r*1.4} ${r*.5}" stroke="${b}" stroke-width="3" fill="none" opacity=".6"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.28}" ry="${r*.18}" fill="rgba(255,255,255,.6)"/><path d="M${x} ${y-r}l-6-3m6 3 6-3m-6 3v-6" stroke="#2f7a2f" stroke-width="3" stroke-linecap="round"/>`).join('');
+  return sh+`<path d="M30 42c0-10 15-10 20-4 5-6 20-6 20 4 6 15 2 38-10 44-5 3-15 3-20 0-12-6-16-29-10-44z" fill="${a}"/><path d="M50 40c-2 15-2 30 0 46" stroke="${b}" stroke-width="3" fill="none"/><path d="M50 38c0-8 4-14 10-16" stroke="${b}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+};
+const fallback = '<svg viewBox="0 0 100 100" aria-hidden="true">'+icon('folha',['#7cc35a','#3f8a2e'])+'</svg>';
+
+/* toldo e caixote (desenho do topo) */
+let aw=''; for(let i=0;i<24;i++){const x=i*50;aw+=`<path d="M${x} 0h50v24a25 22 0 0 1-50 0z" fill="${i%2?'#fff':'#e0412a'}"/>`;}
+$('#awning').innerHTML=aw; $('.hero').style.paddingBottom='0';
+const at=(t,c,x,y,s)=>`<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 100 100">${icon(t,c)}</svg>`;
+$('#crate').innerHTML=`<ellipse cx="260" cy="316" rx="230" ry="12" fill="rgba(0,0,0,.18)"/>`+
+  at('maco',['#5aa646','#2f6b2a'],70,20,150)+at('folha',['#b6dd7a','#6a9e3a'],170,6,190)+at('maco',['#62b04a','#2f7a2f'],320,24,140)+
+  at('folha',['#7cc35a','#3f8a2e'],40,70,150)+at('pimentao',['#3c9a3f','#256b28'],330,86,120)+at('cacho',['#e0412a','#b82c1b'],230,96,120)+at('cacho',['#f2b632','#e0412a'],140,110,100)+
+  `<rect x="40" y="186" width="440" height="128" rx="10" fill="#8a5530"/>`+
+  [0,1,2].map(i=>`<rect x="40" y="${190+i*42}" width="440" height="36" rx="6" fill="${i%2?'#c48852':'#b87a45'}"/><path d="M52 ${200+i*42}h416" stroke="rgba(255,255,255,.18)" stroke-width="3"/>`).join('')+
+  `<rect x="40" y="186" width="22" height="128" rx="6" fill="#9a6338"/><rect x="458" y="186" width="22" height="128" rx="6" fill="#9a6338"/>`+
+  `<rect x="170" y="226" width="180" height="52" rx="8" fill="#fff8e8"/><text x="260" y="261" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="28" fill="#1e6b3a">colhido hoje</text>`;
+
+/* lê o config.js */
+const CFG = (typeof HORTA !== 'undefined') ? HORTA : null;
+if (!CFG) {
+  const e = window.__erroConfig;
+  $('#erro').innerHTML = `<div class="erro"><b>O site não conseguiu ler o arquivo config.js.</b><br>` +
+    (e ? `Veja perto da <b>linha ${e.linha}</b>. ` : '') +
+    `Quase sempre é uma vírgula, aspa ou chave <code>{ }</code> faltando ou sobrando.` +
+    (e ? `<br><small>Detalhe técnico: ${esc(e.msg)}</small>` : '') + `</div>`;
+  return;
+}
+const NOME = CFG.nome || 'Horta';
+const NUM = String(CFG.whatsapp || '').replace(/\D/g,'');
+const TAXA = Number(CFG.taxaEntrega) || 0;
+const waBase = 'https://wa.me/' + NUM;
+const PRODUTOS = (CFG.produtos || []).map((p,i) => ({...p, id:'p'+i, preco:Number(p.preco)||0}));
+
+document.title = NOME;
+$('#nome').textContent = NOME; $('#nomeRodape').textContent = NOME;
+$('#frase').textContent = CFG.frase || '';
+$('#horario').textContent = CFG.horario || '';
+$('#avisos').innerHTML = (CFG.avisos||[]).map(a=>`<span>${esc(a)}</span>`).join('');
+$('#fPag').innerHTML = (CFG.pagamentos||['Pix','Dinheiro']).map(a=>`<option>${esc(a)}</option>`).join('');
+const msgDireta = waBase + '?text=' + encodeURIComponent('Olá! Vim pelo site da ' + NOME + ' e queria saber o que tem hoje.');
+$('#waTop').href = msgDireta; $('#waFloat').href = msgDireta;
+if (NUM.length >= 12) { const n = NUM.slice(2); $('#waTxt').textContent = 'WhatsApp: (' + n.slice(0,2) + ') ' + n.slice(2,-4) + '-' + n.slice(-4); }
+
+/* carrinho (fica guardado no celular da pessoa) */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('horta-cart-' + NOME) || '{}'); } catch(e) {}
+const save = () => { try { localStorage.setItem('horta-cart-' + NOME, JSON.stringify(cart)); } catch(e) {} };
+for (const k in cart) if (!PRODUTOS.find(p => p.id === k && !p.esgotado)) delete cart[k];
+let filtro = 'Todos';
+const tipos = ['Todos', ...new Set(PRODUTOS.map(p => p.tipo || 'Outros'))];
+
+const drawChips = () => $('#chips').innerHTML = tipos.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===filtro}">${esc(c)}</button>`).join('');
+
+const drawGrid = () => {
+  const lista = PRODUTOS.filter(p => filtro === 'Todos' || (p.tipo || 'Outros') === filtro);
+  $('#grid').innerHTML = lista.map(p => {
+    const q = cart[p.id] || 0;
+    const foto = p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy" data-fallback>` : fallback;
+    const tag = p.esgotado ? '<span class="tag">Esgotado hoje</span>' : (p.destaque ? `<span class="tag">${esc(p.destaque)}</span>` : '');
+    return `<article class="item ${q?'in':''} ${p.esgotado?'out':''}">
+      <div class="pic">${foto}${tag}</div>
+      <div class="body"><h3>${esc(p.nome)}</h3><p class="desc">${esc(p.descricao)}</p>
+        <div class="row"><span class="price">${brl(p.preco)} <small>/ ${esc(p.unidade)}</small></span>
+          <span class="qty"><button class="minus" type="button" data-id="${p.id}" data-d="-1" aria-label="Tirar ${esc(p.nome)}">−</button><output id="q-${p.id}" aria-live="polite">${q}</output><button type="button" data-id="${p.id}" data-d="1" aria-label="Pôr ${esc(p.nome)}">+</button></span>
+        </div></div></article>`;
+  }).join('') || '<p class="empty">Nenhum produto neste grupo.</p>';
+  /* se a foto não existir (nome errado), mostra o desenho no lugar */
+  document.querySelectorAll('img[data-fallback]').forEach(img => {
+    img.addEventListener('error', () => { img.insertAdjacentHTML('afterend', fallback); img.remove(); }, {once:true});
+  });
+};
+
+const modo = () => document.querySelector('input[name=modo]:checked').value;
+
+const drawOrder = () => {
+  const itens = PRODUTOS.filter(p => cart[p.id] > 0);
+  const sub = itens.reduce((s,p) => s + p.preco * cart[p.id], 0);
+  const taxa = itens.length && modo() === 'Entrega' ? TAXA : 0;
+  const tot = sub + taxa;
+  const n = itens.reduce((s,p) => s + cart[p.id], 0);
+  $('#bag').innerHTML = itens.map(p=>`<li><span>${cart[p.id]}× ${esc(p.nome)} <small>(${esc(p.unidade)})</small></span><span>${brl(p.preco*cart[p.id])}</span></li>`).join('');
+  $('#empty').style.display = itens.length ? 'none' : 'block';
+  $('#total').textContent = brl(tot);
+  $('#taxa').textContent = taxa ? 'Inclui ' + brl(taxa) + ' de entrega.' : (modo()==='Entrega' && TAXA===0 ? 'Entrega grátis.' : '');
+  $('#barTotal').textContent = brl(tot);
+  $('#barCount').textContent = n + (n === 1 ? ' item' : ' itens');
+  $('#bar').classList.toggle('show', n > 0);
+  document.body.classList.toggle('has-bar', n > 0);
+  $('#lEnd').style.display = modo() === 'Entrega' ? 'grid' : 'none';
+
+  const nome = $('#fNome').value.trim();
+  const msg = `Olá! Quero fazer um pedido na ${NOME}:\n\n` +
+    itens.map(p => `• ${cart[p.id]}× ${p.nome} (${p.unidade}) — ${brl(p.preco*cart[p.id])}`).join('\n') +
+    (taxa ? `\n• Entrega — ${brl(taxa)}` : '') +
+    `\n\n*Total: ${brl(tot)}*\n\nNome: ${nome || '—'}\nRecebimento: ${modo()}` +
+    (modo() === 'Entrega' ? `\nEndereço: ${$('#fEnd').value.trim() || '—'}` : '') +
+    `\nPagamento: ${$('#fPag').value}` +
+    ($('#fObs').value.trim() ? `\nObs.: ${$('#fObs').value.trim()}` : '');
+  const s = $('#send');
+  s.href = waBase + '?text=' + encodeURIComponent(msg);
+  s.setAttribute('aria-disabled', itens.length ? 'false' : 'true');
+  $('#sendHint').textContent = itens.length
+    ? (nome ? 'Abre o WhatsApp com o pedido escrito. É só tocar em enviar.' : 'Dica: coloque seu nome para a gente saber de quem é o pedido.')
+    : 'Escolha pelo menos um produto para enviar.';
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-d]');
+  if (b) {
+    const id = b.dataset.id;
+    cart[id] = Math.max(0, Math.min(50, (cart[id] || 0) + Number(b.dataset.d)));
+    if (!cart[id]) delete cart[id];
+    save(); drawGrid(); drawOrder();
+    const o = $('#q-' + id); if (o) o.classList.add('pop');
+    const again = document.querySelector(`[data-id="${id}"][data-d="${b.dataset.d}"]`); if (again) again.focus();
+    return;
+  }
+  const c = e.target.closest('.chip');
+  if (c) { filtro = c.dataset.c; drawChips(); drawGrid(); }
+});
+$('#form').addEventListener('input', drawOrder);
+$('#form').addEventListener('change', drawOrder);
+$('#form').addEventListener('submit', e => e.preventDefault());
+
+drawChips(); drawGrid(); drawOrder();
+})();
+</script>
+</body>
+</html>
