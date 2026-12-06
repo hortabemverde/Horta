@@ -21,13 +21,13 @@ const HORTA = {
   frase: 'Verduras, temperos e legumes colhidos no dia, direto da nossa horta em Porto Velho para a sua mesa.',
 
   // Três informações rápidas que aparecem no topo
-  avisos: ['Colhido no dia', 'Entrega na terça e na sexta', 'Pix, dinheiro ou cartão'],
+  avisos: ['Colhido no dia', 'Entrega na terça e na quinta', 'Pix ou dinheiro'],
 
   // Taxa de entrega em reais. 0 = entrega grátis.
   taxaEntrega: 0,
 
   // Formas de pagamento que aparecem no pedido
-  pagamentos: ['Pix', 'Dinheiro', 'Cartão na entrega'],
+  pagamentos: ['Pix', 'Dinheiro'],
 
   // Texto do rodapé
   horario: 'Pedidos até as 18h do dia anterior à entrega',
@@ -42,7 +42,7 @@ const HORTA = {
     {
       nome: 'Pepino',
       tipo: 'Legumes',
-      preco: 5.00,
+      preco: 7.00,
       unidade: 'kg',
       foto: 'pepino.svg',
       // Sua foto: envie pepino.jpg para o GitHub e troque a linha de cima por:  foto: 'pepino.jpg',
@@ -51,8 +51,8 @@ const HORTA = {
     {
       nome: 'Maxixe',
       tipo: 'Legumes',
-      preco: 5.00,
-      unidade: '500 g',
+      preco: 2.00,
+      unidade: 'maço',
       foto: 'maxixe.svg',
       // Sua foto: envie maxixe.jpg para o GitHub e troque a linha de cima por:  foto: 'maxixe.jpg',
       descricao: 'Bom para refogado e salada.',
@@ -60,7 +60,7 @@ const HORTA = {
     {
       nome: 'Cheiro-verde',
       tipo: 'Temperos',
-      preco: 2.50,
+      preco: 3.00,
       unidade: 'maço',
       foto: 'cheiro-verde.svg',
       // Sua foto: envie cheiro-verde.jpg para o GitHub e troque a linha de cima por:  foto: 'cheiro-verde.jpg',
@@ -79,7 +79,7 @@ const HORTA = {
       nome: 'Pimenta de cheiro',
       tipo: 'Temperos',
       preco: 3.00,
-      unidade: 'pote',
+      unidade: '100 g',
       foto: 'pimenta-de-cheiro.svg',
       // Sua foto: envie pimenta-de-cheiro.jpg para o GitHub e troque a linha de cima por:  foto: 'pimenta-de-cheiro.jpg',
       descricao: 'Aromática e sem ardor forte.',
