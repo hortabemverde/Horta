@@ -40,7 +40,7 @@ const HORTA = {
      ------------------------------------------------------------------- */
   produtos: [
     {
-      nome: 'Pepino',
+      nome: 'Pepino Japonês',
       tipo: 'Legumes',
       preco: 7.00,
       unidade: 'kg',
@@ -64,7 +64,7 @@ const HORTA = {
       unidade: 'maço',
       foto: 'cheiro-verde.svg',
       // Sua foto: envie cheiro-verde.jpg para o GitHub e troque a linha de cima por:  foto: 'cheiro-verde.jpg',
-      descricao: 'Salsinha e cebolinha juntinhas.',
+      descricao: 'Cuentro e cebolinha juntos.',
     },
     {
       nome: 'Couve manteiga',
