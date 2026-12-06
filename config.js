@@ -24,8 +24,9 @@ const HORTA = {
   // Três informações rápidas que aparecem no topo
   avisos: ['Colhido no dia', 'Entrega na terça e na sexta', 'Pix, dinheiro ou cartão'],
 
-  // Taxa de entrega em reais. Coloque 0 para entrega grátis.
-  taxaEntrega: 3,
+  // Taxa de entrega em reais. 0 = entrega grátis (não soma nada no pedido).
+  // Se quiser cobrar, troque por exemplo para 3 — aparece como linha separada no pedido.
+  taxaEntrega: 0,
 
   // Formas de pagamento que aparecem no pedido
   pagamentos: ['Pix', 'Dinheiro', 'Cartão na entrega'],
@@ -39,7 +40,8 @@ const HORTA = {
      tipo:     grupo do filtro (Folhas, Temperos, Legumes, Kits... pode criar outros)
      preco:    valor com ponto. Ex.: 2.50
      unidade:  pé, maço, bandeja, 500 g, kg...
-     foto:     caminho da foto dentro da pasta "fotos". Ex.: 'fotos/alface.jpg'
+     foto:     nome do arquivo da foto, enviado na página principal do GitHub
+               (junto do index.html). Ex.: 'alface.jpg'
                O nome tem que ser IGUAL ao do arquivo (maiúsculas contam).
      descricao: frase curta
      esgotado: true  → aparece "Esgotado hoje" e não deixa pedir
@@ -53,7 +55,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 3.00,
       unidade: 'pé',
-      foto: 'fotos/alface-crespa.svg',
+      foto: 'alface-crespa.svg',
       descricao: 'Folhas macias, colhida de manhã.',
     },
     {
@@ -61,7 +63,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 4.00,
       unidade: 'pé',
-      foto: 'fotos/alface-americana.svg',
+      foto: 'alface-americana.svg',
       descricao: 'Crocante, ótima para sanduíche.',
     },
     {
@@ -69,7 +71,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 3.00,
       unidade: 'maço',
-      foto: 'fotos/rucula.svg',
+      foto: 'rucula.svg',
       descricao: 'Sabor picante, folhas novas.',
     },
     {
@@ -77,7 +79,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 3.00,
       unidade: 'maço',
-      foto: 'fotos/couve.svg',
+      foto: 'couve.svg',
       descricao: 'Folhas largas, boa para refogar.',
     },
     {
@@ -85,7 +87,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 4.00,
       unidade: 'maço',
-      foto: 'fotos/jambu.svg',
+      foto: 'jambu.svg',
       descricao: 'Para tacacá e pato no tucupi.',
     },
     {
@@ -93,7 +95,7 @@ const HORTA = {
       tipo: 'Temperos',
       preco: 2.50,
       unidade: 'maço',
-      foto: 'fotos/chicoria.svg',
+      foto: 'chicoria.svg',
       descricao: 'O coentrão da cozinha do Norte.',
     },
     {
@@ -101,7 +103,7 @@ const HORTA = {
       tipo: 'Temperos',
       preco: 2.50,
       unidade: 'maço',
-      foto: 'fotos/cheiro-verde.svg',
+      foto: 'cheiro-verde.svg',
       descricao: 'Salsinha e cebolinha juntinhas.',
     },
     {
@@ -109,7 +111,7 @@ const HORTA = {
       tipo: 'Temperos',
       preco: 3.00,
       unidade: 'pote',
-      foto: 'fotos/pimenta-de-cheiro.svg',
+      foto: 'pimenta-de-cheiro.svg',
       descricao: 'Aromática e sem ardor forte.',
     },
     {
@@ -117,7 +119,7 @@ const HORTA = {
       tipo: 'Legumes',
       preco: 6.00,
       unidade: 'bandeja',
-      foto: 'fotos/tomate-cereja.svg',
+      foto: 'tomate-cereja.svg',
       descricao: 'Docinho, bandeja de 300 g.',
     },
     {
@@ -125,7 +127,7 @@ const HORTA = {
       tipo: 'Legumes',
       preco: 4.00,
       unidade: '3 unid.',
-      foto: 'fotos/pimentao.svg',
+      foto: 'pimentao.svg',
       descricao: 'Firme e brilhante.',
     },
     {
@@ -133,7 +135,7 @@ const HORTA = {
       tipo: 'Legumes',
       preco: 5.00,
       unidade: '500 g',
-      foto: 'fotos/quiabo.svg',
+      foto: 'quiabo.svg',
       descricao: 'Novinho, sem fiapo.',
     },
     {
@@ -141,7 +143,7 @@ const HORTA = {
       tipo: 'Legumes',
       preco: 5.00,
       unidade: '500 g',
-      foto: 'fotos/maxixe.svg',
+      foto: 'maxixe.svg',
       descricao: 'Bom para refogado e salada.',
       esgotado: true,
     },
@@ -150,7 +152,7 @@ const HORTA = {
       tipo: 'Kits',
       preco: 10.00,
       unidade: 'kit',
-      foto: 'fotos/kit-salada.svg',
+      foto: 'kit-salada.svg',
       descricao: 'Alface, rúcula, tomate cereja e cheiro-verde.',
       destaque: 'Mais pedido',
     },

@@ -290,10 +290,11 @@ const drawOrder = () => {
   const taxa = itens.length && modo() === 'Entrega' ? TAXA : 0;
   const tot = sub + taxa;
   const n = itens.reduce((s,p) => s + cart[p.id], 0);
-  $('#bag').innerHTML = itens.map(p=>`<li><span>${cart[p.id]}× ${esc(p.nome)} <small>(${esc(p.unidade)})</small></span><span>${brl(p.preco*cart[p.id])}</span></li>`).join('');
+  $('#bag').innerHTML = itens.map(p=>`<li><span>${cart[p.id]}× ${esc(p.nome)} <small>(${esc(p.unidade)} a ${brl(p.preco)})</small></span><span>${brl(p.preco*cart[p.id])}</span></li>`).join('') +
+    (taxa ? `<li><span>Taxa de entrega</span><span>${brl(taxa)}</span></li>` : '');
   $('#empty').style.display = itens.length ? 'none' : 'block';
   $('#total').textContent = brl(tot);
-  $('#taxa').textContent = taxa ? 'Inclui ' + brl(taxa) + ' de entrega.' : (modo()==='Entrega' && TAXA===0 ? 'Entrega grátis.' : '');
+  $('#taxa').textContent = (itens.length && modo()==='Entrega' && TAXA===0) ? 'Entrega grátis.' : '';
   $('#barTotal').textContent = brl(tot);
   $('#barCount').textContent = n + (n === 1 ? ' item' : ' itens');
   $('#bar').classList.toggle('show', n > 0);
