@@ -113,7 +113,7 @@ const HORTA = {
   ],
 
   // EXTRAS que você pode pôr dentro de qualquer produto, logo abaixo da linha foto:
-  //   esgotado: true,                     → aparece "Esgotado hoje" e não deixa pedir
+  //   esgotado: true,                     → aparece "Esgotado hoje" e não deixa pedi
   //   destaque: 'Mais pedido',            → etiqueta vermelha na foto
   //   giro: { arquivo: 'pepino-360.jpg', quadros: 24, colunas: 6 },   → botão "Girar 360°"
   //        (essa linha do giro a ferramenta de fotos escreve pronta para você copiar)
