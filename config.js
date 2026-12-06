@@ -98,7 +98,7 @@ const HORTA = {
       tipo: 'Folhas',
       preco: 3.00,
       unidade: 'maço',
-      foto: '4_couve.jpg',
+      foto: 'couve.jpg',
       // Sua foto: envie couve.jpg para o GitHub e troque a linha de cima por:  foto: 'couve.jpg',
       descricao: 'Folhas largas, boa para refogar.',
     },
