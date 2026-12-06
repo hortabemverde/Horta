@@ -15,16 +15,16 @@ const HORTA = {
 
   // Seu WhatsApp: só números, com 55 + DDD + número. Ex.: '5569912345678'
   // Vazio ('') = a pessoa escolhe o contato no WhatsApp.
-  whatsapp: '',
+  whatsapp: '5569993995445',
 
   // Frase embaixo do nome
   frase: 'Verduras, temperos e legumes colhidos no dia, direto da nossa horta em Porto Velho para a sua mesa.',
 
   // Três informações rápidas que aparecem no topo
-  avisos: ['Colhido no dia', 'Entrega de manhã em 2 pontos', 'Pix, dinheiro ou cartão'],
+  avisos: ['Colhido no dia', 'Entrega de manhã em 2 pontos', 'Pix, dinheiro'],
 
   // Formas de pagamento que aparecem no pedido
-  pagamentos: ['Pix', 'Dinheiro', 'Cartão na entrega'],
+  pagamentos: ['Pix', 'Dinheiro'],
 
   // Texto do rodapé
   horario: 'Pedidos até as 18h do dia anterior à entrega',
@@ -44,14 +44,14 @@ const HORTA = {
   pontosEntrega: [
     {
       nome: 'Ponto 1',
-      local: 'Escreva aqui o endereço ou um ponto de referência',
+      local: 'Academia Matrix Fit- Rio Madeira',
       dias: ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
       horario: 'das 7h às 9h',
       mapa: '',
     },
     {
       nome: 'Ponto 2',
-      local: 'Escreva aqui o endereço ou um ponto de referência',
+      local: 'Centro Especializado em Reabilitação - CER',
       dias: ['terça', 'quinta'],
       horario: 'das 7h30 às 9h',
       mapa: '',
@@ -66,7 +66,7 @@ const HORTA = {
      ------------------------------------------------------------------- */
   produtos: [
     {
-      nome: 'Pepino',
+      nome: 'Pepino Japonês',
       tipo: 'Legumes',
       preco: 5.00,
       unidade: 'kg',
@@ -77,8 +77,8 @@ const HORTA = {
     {
       nome: 'Maxixe',
       tipo: 'Legumes',
-      preco: 5.00,
-      unidade: '500 g',
+      preco: 2.00,
+      unidade: 'maço',
       foto: 'maxixe.svg',
       // Sua foto: envie maxixe.jpg para o GitHub e troque a linha de cima por:  foto: 'maxixe.jpg',
       descricao: 'Bom para refogado e salada.',
@@ -86,11 +86,11 @@ const HORTA = {
     {
       nome: 'Cheiro-verde',
       tipo: 'Temperos',
-      preco: 2.50,
+      preco: 3.00,
       unidade: 'maço',
       foto: 'cheiro-verde.svg',
       // Sua foto: envie cheiro-verde.jpg para o GitHub e troque a linha de cima por:  foto: 'cheiro-verde.jpg',
-      descricao: 'Salsinha e cebolinha juntinhas.',
+      descricao: 'Cuentro e cebolinha juntos.',
     },
     {
       nome: 'Couve manteiga',
@@ -105,7 +105,7 @@ const HORTA = {
       nome: 'Pimenta de cheiro',
       tipo: 'Temperos',
       preco: 3.00,
-      unidade: 'pote',
+      unidade: '100 g',
       foto: 'pimenta-de-cheiro.svg',
       // Sua foto: envie pimenta-de-cheiro.jpg para o GitHub e troque a linha de cima por:  foto: 'pimenta-de-cheiro.jpg',
       descricao: 'Aromática e sem ardor forte.',
