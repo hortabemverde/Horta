@@ -59,7 +59,7 @@ const HORTA = {
     },
     {
       nome: 'Cheiro-verde',
-      tipo: 'Temperos',
+      tipo: 'Tempero',
       preco: 3.00,
       unidade: 'maço',
       foto: 'cheiro-verde.svg',
