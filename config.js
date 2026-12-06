@@ -44,7 +44,7 @@ const HORTA = {
   pontosEntrega: [
     {
       nome: 'Ponto 1',
-      local: 'Academia Matrix Fit- Rio Madeira',
+      local: 'Academia Matrix Fit - Rio Madeira',
       dias: ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
       horario: 'das 7h às 9h',
       mapa: '',
@@ -68,7 +68,7 @@ const HORTA = {
     {
       nome: 'Pepino Japonês',
       tipo: 'Legumes',
-      preco: 5.00,
+      preco: 7.00,
       unidade: 'kg',
       foto: 'pepino.svg',
       // Sua foto: envie pepino.jpg para o GitHub e troque a linha de cima por:  foto: 'pepino.jpg',
@@ -77,7 +77,7 @@ const HORTA = {
     {
       nome: 'Maxixe',
       tipo: 'Legumes',
-      preco: 2.00,
+      preco: 2.50,
       unidade: 'maço',
       foto: 'maxixe.svg',
       // Sua foto: envie maxixe.jpg para o GitHub e troque a linha de cima por:  foto: 'maxixe.jpg',
