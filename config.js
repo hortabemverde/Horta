@@ -15,7 +15,7 @@ const HORTA = {
 
   // Seu WhatsApp: só números, com 55 + DDD + número. Ex.: '5569912345678'
   // Vazio ('') = a pessoa escolhe o contato no WhatsApp.
-  whatsapp: '',
+  whatsapp: '5569993995445',
 
   // Frase embaixo do nome
   frase: 'Verduras, temperos e legumes colhidos no dia, direto da nossa horta em Porto Velho para a sua mesa.',
