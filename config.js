@@ -1,4 +1,5 @@
 /* ===================================================================
+
    CONFIGURAÇÃO DA HORTA  —  é só este arquivo que você precisa mexer
    ---------------------------------------------------------------------
    Regras para não quebrar o site:
