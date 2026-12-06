@@ -97,7 +97,7 @@ const HORTA = {
       unidade: '500 g',
       foto: 'maxixe.svg',
       descricao: 'Bom para refogado e salada.',
-      esgotado: true,
+      esgotado: false,
     },
     
   ],
