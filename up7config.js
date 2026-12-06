@@ -16,7 +16,7 @@ const HORTA = {
 
   // Seu WhatsApp: só números, com 55 + DDD + número. Ex.: '5569912345678'
   // Deixe '' (vazio) enquanto não quiser colocar: aí a pessoa escolhe o contato.
-  whatsapp: '5569993995445',
+  whatsapp: '',
 
   // Frase embaixo do nome
   frase: 'Verduras, temperos e legumes colhidos no dia, direto da nossa horta em Porto Velho para a sua mesa.',
@@ -50,10 +50,30 @@ const HORTA = {
      Para adicionar, copie um bloco inteiro e troque os dados.
      ------------------------------------------------------------------- */
   produtos: [
-   
-   
-    
-   
+    {
+      nome: 'Alface crespa',
+      tipo: 'Folhas',
+      preco: 3.00,
+      unidade: 'pé',
+      foto: 'alface-crespa.svg',
+      descricao: 'Folhas macias, colhida de manhã.',
+    },
+    {
+      nome: 'Alface americana',
+      tipo: 'Folhas',
+      preco: 4.00,
+      unidade: 'pé',
+      foto: 'alface-americana.svg',
+      descricao: 'Crocante, ótima para sanduíche.',
+    },
+    {
+      nome: 'Rúcula',
+      tipo: 'Folhas',
+      preco: 3.00,
+      unidade: 'maço',
+      foto: 'rucula.svg',
+      descricao: 'Sabor picante, folhas novas.',
+    },
     {
       nome: 'Couve manteiga',
       tipo: 'Folhas',
@@ -62,8 +82,22 @@ const HORTA = {
       foto: 'couve.svg',
       descricao: 'Folhas largas, boa para refogar.',
     },
-   
-    
+    {
+      nome: 'Jambu',
+      tipo: 'Folhas',
+      preco: 4.00,
+      unidade: 'maço',
+      foto: 'jambu.svg',
+      descricao: 'Para tacacá e pato no tucupi.',
+    },
+    {
+      nome: 'Chicória do Pará',
+      tipo: 'Temperos',
+      preco: 2.50,
+      unidade: 'maço',
+      foto: 'chicoria.svg',
+      descricao: 'O coentrão da cozinha do Norte.',
+    },
     {
       nome: 'Cheiro-verde',
       tipo: 'Temperos',
@@ -80,8 +114,22 @@ const HORTA = {
       foto: 'pimenta-de-cheiro.svg',
       descricao: 'Aromática e sem ardor forte.',
     },
-  
-    
+    {
+      nome: 'Tomate cereja',
+      tipo: 'Legumes',
+      preco: 6.00,
+      unidade: 'bandeja',
+      foto: 'tomate-cereja.svg',
+      descricao: 'Docinho, bandeja de 300 g.',
+    },
+    {
+      nome: 'Pimentão verde',
+      tipo: 'Legumes',
+      preco: 4.00,
+      unidade: '3 unid.',
+      foto: 'pimentao.svg',
+      descricao: 'Firme e brilhante.',
+    },
     {
       nome: 'Quiabo',
       tipo: 'Legumes',
@@ -99,6 +147,14 @@ const HORTA = {
       descricao: 'Bom para refogado e salada.',
       esgotado: true,
     },
-    
+    {
+      nome: 'Kit salada',
+      tipo: 'Kits',
+      preco: 10.00,
+      unidade: 'kit',
+      foto: 'kit-salada.svg',
+      descricao: 'Alface, rúcula, tomate cereja e cheiro-verde.',
+      destaque: 'Mais pedido',
+    },
   ],
 };
